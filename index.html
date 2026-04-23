@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AutoStream AI Agent</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --sky: #38bdf8;
+            --dark: #0f172a;
+            --panel: rgba(15,23,42,0.85);
+            --border: rgba(56,189,248,0.25);
+            --text: #e2e8f0;
+        }
+
+        body {
+            font-family: Arial;
+            background: var(--dark);
+            color: var(--text);
+            height: 100vh;
+        }
+
+        /* 🔥 GRID BACKGROUND (your design) */
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image:
+                linear-gradient(rgba(56,189,248,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56,189,248,0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+        }
+
+        /* 🔥 CHAT CONTAINER */
+        .container {
+            width: 400px;
+            height: 600px;
+            margin: auto;
+            margin-top: 40px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        .header {
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* CHAT BOX */
+        #chatbox {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+        }
+
+        .user {
+            text-align: right;
+            color: #38bdf8;
+            margin: 5px;
+        }
+
+        .bot {
+            text-align: left;
+            color: #22c55e;
+            margin: 5px;
+        }
+
+        /* INPUT */
+        .input-area {
+            display: flex;
+            border-top: 1px solid var(--border);
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: white;
+        }
+
+        button {
+            padding: 10px;
+            background: var(--sky);
+            border: none;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">🎬 AutoStream AI Agent</div>
+
+    <div id="chatbox"></div>
+
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Type message..." />
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+function sendMessage() {
+    let input = document.getElementById("userInput").value;
+
+    let chatbox = document.getElementById("chatbox");
+    chatbox.innerHTML += "<p class='user'>You: " + input + "</p>";
+
+    fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: input })
+    })
+    .then(res => res.json())
+    .then(data => {
+        chatbox.innerHTML += "<p class='bot'>Bot: " + data.response + "</p>";
+        chatbox.scrollTop = chatbox.scrollHeight;
+    });
+
+    document.getElementById("userInput").value = "";
+}
+</script>
+
+</body>
+</html>
