@@ -27,10 +27,12 @@ The agent can understand user intent, answer product-related queries using a kno
 ### HOW TO RUN THE PROJECT ###
 
 ### 1. Clone the repository
-git clone <your-repo-link>
-cd AutoStream-Agent
+```bash
+git clone https://github.com/gnana-orusu/AI-Agent.git
+cd AI-Agent
 
 ### 2. Install dependencies
+```
 pip install -r requirements.txt
 
 ### 3. Run the application
