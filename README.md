@@ -67,9 +67,8 @@ A webhook endpoint (built using Flask) receives incoming messages from users. Th
 The response is then sent back to the user via the WhatsApp API. To maintain conversation continuity, each user session can be tracked using a unique identifier (such as a phone number), and the state can be stored in a database or memory store.
 
 ## DEMO
-
+https://drive.google.com/file/d/1-B3YwOHZKitfwhyBUOmblIiVesrVwFqU/view?usp=sharing
 The demo video demonstrates:
-
 ** Answering pricing queries
 ** Detecting high-intent users
 ** Collecting user details
